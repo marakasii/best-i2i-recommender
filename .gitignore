@@ -1,0 +1,6 @@
+public_dataset/
+.venv/
+__pycache__/
+*.partial
+retrained.cbm
+.DS_Store
