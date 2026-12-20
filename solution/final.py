@@ -9,7 +9,7 @@ from inference.verify import verify
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=("extra75", "yeti65", "yeti28"), default="extra75")
+    parser.add_argument("--model", choices=("extra75", "yeti65", "yeti28", "yeti31"), default="extra75")
     model = parser.parse_args().model
     root = Path("artifacts/submission")
     first = root / model

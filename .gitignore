@@ -15,6 +15,7 @@ __pycache__/
 /public_dataset/*.parquet
 /Added context/
 /artifacts/
+/results/
 /catboost_info/
 *.pt
 *.pth
@@ -23,3 +24,6 @@ __pycache__/
 *.log
 
 # Файлы для сдачи и небольшие таблицы в docs остаются видимы для Git.
+
+# Локальные результаты Colab с весами и оценками запросов
+/stage3[34]_results_b*.zip

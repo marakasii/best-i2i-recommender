@@ -18,6 +18,7 @@ def cache_key(config, folder, main_only):
     if "correction_model" in spec:
         h.update(Path(spec["correction_model"]).read_bytes())
         h.update(Path("inference/correction.py").read_bytes())
+        h.update(Path("inference/sequence_graph.py").read_bytes())
     if "pair_model" in spec:
         from experiments.profiles import OUT as profiles
         for p in (Path(spec["pair_model"]),Path("inference/blend.py"),profiles/"clusters.parquet",OUT/"profiles.parquet"):

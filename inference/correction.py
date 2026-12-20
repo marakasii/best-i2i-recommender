@@ -5,6 +5,7 @@ from catboost import CatBoostRanker
 
 from src.data import DAY_US, HOUR_US, TIME_COL as T
 from .data import OUT
+from . import sequence_graph as sg
 
 SESSION = ["session_views","session_favs","session_share","session_after","contacts_after",
            "last_action","last_gap_min","active_min","other_contacts","returned",
@@ -104,9 +105,16 @@ def adjusted(score, start, delta, scale):
 
 
 class Correction:
+    graph = None
+
     def __init__(self, path, scale):
         self.model = CatBoostRanker().load_model(str(path))
-        if self.model.feature_names_ != COLS or not np.isfinite(scale):
+        names = self.model.feature_names_
+        if names == COLS + sg.SESSION + sg.GRAPH:
+            self.graph = sg.transitions(0)
+        elif names != COLS:
+            raise ValueError("Неизвестный набор признаков поправки")
+        if not np.isfinite(scale):
             raise ValueError("Проверь признаки и коэффициент поправки")
         self.scale = scale
         self.shard = None
@@ -118,9 +126,16 @@ class Correction:
         paths = sorted((OUT/"parts").glob(f"user-{shard}-*.parquet"))
         if not paths:
             raise FileNotFoundError("Нет истории покупателя. Выполни prepare_inference.py")
-        events = pd.read_parquet(paths, columns=PAIR+["kind", "microcat_id", T], use_threads=False)
+        events = pd.read_parquet(paths, columns=PAIR+["kind", "microcat_id", "region_id", T], use_threads=False)
         self.session = sessions(events, 0)
         self.gaps = intervals(events, 0)
+        if self.graph is not None:
+            # На одном шарде может быть несколько батчей. Берём якоря всего шарда.
+            requests = pd.read_parquet(OUT/"requests.parquet", columns=sg.KEY+["anchor_item_id"])
+            from .data import USER_PARTS
+            requests = requests[requests.user_id.mod(USER_PARTS).eq(shard)]
+            self.sequence = sg.session_features(events, 0)
+            self.recent = sg.recent_views(events, requests, 0)
         self.shard = shard
 
     def rerank(self, rows, score):
@@ -133,6 +148,9 @@ class Correction:
         keys = pd.MultiIndex.from_arrays([top.request_id.map(self.q.user_id), top.item_id], names=PAIR)
         gaps = self.gaps.reindex(keys).reset_index(drop=True)
         x = pd.concat([s, gaps, top[CONTEXT]], axis=1)
+        if self.graph is not None:
+            features = sg.sequence_graph_features(top, self.q, self.sequence, self.graph, self.recent)
+            x = pd.concat([x, features], axis=1)
         delta = self.model.predict(x, thread_count=2)
         start = np.flatnonzero(~top.request_id.duplicated())
         result = adjusted(np.asarray(score, dtype="float64")[idx], start, delta, self.scale)

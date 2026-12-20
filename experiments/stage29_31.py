@@ -11,7 +11,7 @@ from .stage25 import metrics, standardize
 from .stage27_residual import read, blocks, OUT, COLS
 from .stage27_train import ROOT
 from .stage29_31_features import (KEY, PAIR, SESSION, GRAPH, last_anchors, session_features,
-                                 transitions, graph_features)
+                                 transitions, graph_features, recent_views)
 
 DEST = Path("artifacts/experiments/stage29_31")
 MODES = {"all": [], "last": [], "weighted": [], "sequence": SESSION,
@@ -45,10 +45,7 @@ def extra(day, name):
     if name == "sequence":
         table = session_features(ev, cutoff)
     else:
-        views = ev[ev.kind.eq(1)].sort_values(T, ascending=False).drop_duplicates(PAIR)
-        views = views[views.item_id.ne(views.join(q[q["last"]].set_index(KEY).anchor_item_id, on=KEY).anchor_item_id)]
-        views["pos"] = views.groupby(KEY).cumcount()
-        recent = views[views.pos.lt(5)].pivot(index=KEY, columns="pos", values="item_id")
+        recent = recent_views(ev, q[q["last"]], cutoff)
         graph = transitions(cutoff)
     for path in missing:
         rows = pd.read_parquet(OUT/f"features{day}"/path.name,columns=["request_id","item_id"])

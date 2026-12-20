@@ -49,12 +49,13 @@ def package():
         manifest = {"config_sha256": digest(config), "files": files}
         Path(f"solution/weights/{model}.json").write_text(json.dumps(manifest, indent=2) + "\n")
         print(model, len(files), flush=True)
-    package_correction()
+    for model in ("yeti28", "yeti31"):
+        package_correction(model)
 
 
-def package_correction():
+def package_correction(model="yeti28"):
     # Только один новый файл, остальные контрольные суммы берутся у Yeti65.
-    config = Path("configs/yeti28.json")
+    config = Path(f"configs/{model}.json")
     spec = json.loads(config.read_text())
     path = Path(spec.pop("correction_model"))
     spec.pop("correction_scale")
@@ -67,7 +68,7 @@ def package_correction():
     shutil.copyfile(path, DEST/checksum)
     manifest["files"][str(path)] = checksum
     manifest["config_sha256"] = digest(config)
-    Path("solution/weights/yeti28.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    Path(f"solution/weights/{model}.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 if __name__ == "__main__":

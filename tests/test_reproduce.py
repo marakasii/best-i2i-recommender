@@ -48,3 +48,22 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             install("extra75", "source")
         self.assertFalse(self.target.exists())
+
+    def test_default_submission(self):
+        from solution.reproduce import main, PUBLIC_WEIGHTS
+        Path("public_dataset").mkdir()
+        for name in ("catalog", "history", "requests", "requests_extra"):
+            Path(f"public_dataset/{name}.parquet").touch()
+        for name in ("SHA256SUMS", "answer.csv", "answer_extra.csv"):
+            Path(name).touch()
+        with patch("solution.reproduce.install", return_value="configs/yeti65.json") as install, \
+             patch("solution.reproduce.subprocess.run") as run:
+            main([])
+            install.assert_called_once_with("yeti65", PUBLIC_WEIGHTS)
+            commands = [c.args[0] for c in run.call_args_list]
+            self.assertEqual(len(commands), 4)
+            self.assertIn("--no-cache", commands[2])
+            self.assertEqual(commands[-1][-2:], ["solution.check_submission", "results/yeti65"])
+            with patch("sys.stderr"), self.assertRaises(SystemExit):
+                main(["--output", "."])
+            self.assertEqual(run.call_count, 4)

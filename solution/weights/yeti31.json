@@ -1,0 +1,20 @@
+{
+  "config_sha256": "851d2dd622ed1c5c8dcb99c25419d907fa2a92a80257b80705647c3f6e05609e",
+  "files": {
+    "artifacts/experiments/classifiers/full/E/model.cbm": "135d24a58806c377b1667f279ba7caa050a2e2f337b844213c62ee5968f16b39",
+    "artifacts/experiments/stage22/full/yeti/model.cbm": "d93869696ba40a24920419fda33a96edd90f20cfdfc543287535f3cec774a8e8",
+    "artifacts/experiments/classifiers/full/E/columns.json": "0d6492091c7aeb33cf820e3dbfaea0bd85e38f6097cbf1fb7fd2ad9dbcefbace",
+    "artifacts/colab/final_ranker/extra_ensemble.json": "94a55fef57049e99878116b512e429eb91aab55c5914056d0ea4b80ff507b4a1",
+    "artifacts/colab/final_ranker/columns.json": "53e17444b63ef0381d5498c30f8b1647aa6b9569d3401b335d194a778a577320",
+    "artifacts/colab/final_ranker/preprocessing.json": "434a87d566d741059aa5a2b1834010cd7c4ba03f813d0b3d41b5b9e8fe550b28",
+    "artifacts/colab/final_ranker/residual_seed42.pt": "7bab7df0d00fa450fa651adecc83fb188aedbbbe50ac6312cce107af615c7b11",
+    "artifacts/colab/final_ranker/residual_seed43.pt": "049bf79e40188ce96b5a7ea5025cf5cf1378b8142cd5023d20908f7b49103394",
+    "artifacts/colab/final_ranker/residual_seed44.pt": "c69c163c1944461347e04b53425d1001c33fa184a7a40e657313e8c6e486ffdc",
+    "artifacts/experiments/profiles/clusters.parquet": "440a069ab172ecdb55a054c8e83da8c2989c66aaf9937fe04385f774781700a8",
+    "artifacts/inference/day28/original/vectors.kv.txt": "9d680886f8ea6d177554fc5cf2e6c14f5ba6b258be3375080560e67e76915f06",
+    "artifacts/inference/day28/original/vectors.kv.vectors.npy": "2662e0dff44f32c2a2286d742fd138f5e7bd50432f34ea485a9c4430f143db58",
+    "artifacts/inference/day28/typed/vectors.kv.txt": "c6c9fd620d3f29559ac048f7589e22b5709080b8e09b9829907a5400f567ea37",
+    "artifacts/inference/day28/typed/vectors.kv.vectors.npy": "90a8a9189add02683ecdbb8236b8e79dc69da48af95f17ff098d27e6ab552807",
+    "artifacts/experiments/stage29_31/sequence_graph.cbm": "47d416a8fd2fefe684c98213015933b5e27062ebc394cba69848b05c105f7f2d"
+  }
+}
