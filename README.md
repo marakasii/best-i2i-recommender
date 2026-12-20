@@ -34,16 +34,16 @@
 
 ### Полные ансамбли
 
-В чистой копии положить четыре файла организаторов в [public_dataset/](public_dataset/README.md). Путь к комплекту весов в примере — локальный. Для инференса достаточно [сокращённого окружения](solution/requirements.txt) без Gensim и Jupyter.
+В чистой копии положить четыре файла организаторов в [public_dataset/](public_dataset/README.md). Скрипт загружает зафиксированные веса из [GitHub Releases](https://github.com/marakasii/best-i2i-recommender/releases/tag/yeti65-weights) и проверяет их контрольные суммы. Для инференса достаточно [сокращённого окружения](solution/requirements.txt) без Gensim и Jupyter.
 
 ```bash
 python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r solution/requirements.txt
-python solution/reproduce.py --model yeti65 --weights artifacts/release/weights
+python solution/reproduce.py --model yeti65 --weights https://github.com/marakasii/best-i2i-recommender/releases/download/yeti65-weights
 ```
 
-Экспериментальные конфигурации extra75 и yeti28 используют тот же пул. [Инструкция для всех вариантов](solution/README.md) описывает проверку файлов и повторный запуск. Веса пока хранятся локально. Подготовка сохраняет восемь списков, ансамбли берут пять. FreshPop, TrendingPop, GeoMix и Transformer исследовались отдельно.
+Экспериментальные конфигурации extra75 и yeti28 используют тот же пул. [Инструкция для всех вариантов](solution/README.md) описывает проверку файлов и повторный запуск. Для Yeti65 доступен опубликованный комплект весов. Подготовка сохраняет восемь списков, ансамбли берут пять. FreshPop, TrendingPop, GeoMix и Transformer исследовались отдельно.
 
 Оба CSV появятся в `results/yeti65/`. Для сверки есть [контрольные суммы](SHA256SUMS). Вторая колонка содержит до десяти разных ID через пробел в порядке убывания оценки.
 

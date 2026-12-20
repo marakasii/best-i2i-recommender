@@ -12,13 +12,13 @@ python -m pip install -r solution/requirements.txt
 python -m pip check
 ```
 
-3. Указать каталог с файлами весов или базовый адрес HTTPS, по которому доступны те же файлы. До публикации весов нужен локальный комплект. В примере папка weights лежит рядом с каталогом проекта.
+3. Для Yeti65 указать адрес комплекта весов из GitHub Releases. Установщик скачает файлы и сверит контрольные суммы. Также можно передать путь к локальному каталогу весов.
 
 ```bash
-python solution/reproduce.py --model yeti65 --weights ../weights
+python solution/reproduce.py --model yeti65 --weights https://github.com/marakasii/best-i2i-recommender/releases/download/yeti65-weights
 ```
 
-Файлы для сдачи появятся в results/yeti65. Команды для альтернативных конфигураций приведены ниже.
+Файлы для сдачи появятся в results/yeti65. Для альтернативных конфигураций нужен соответствующий локальный комплект весов.
 
 ```bash
 python solution/reproduce.py --model extra75 --weights ../weights
@@ -28,7 +28,7 @@ python solution/reproduce.py --model yeti28 --weights ../weights
 Скрипт проверяет контрольные суммы конфигурации и каждого файла весов, готовит признаки и кандидатов, считает оценки и проверяет допустимость выдачи. При прерывании можно повторить команду. При смене модели готовые кандидаты используются повторно. Для другого набора данных нужна чистая папка проекта. Для независимой проверки повторного расчёта оценок используется отдельная папка вывода.
 
 ```bash
-python solution/reproduce.py --model yeti65 --weights ../weights --output results/repeat
+python solution/reproduce.py --model yeti65 --weights https://github.com/marakasii/best-i2i-recommender/releases/download/yeti65-weights --output results/repeat
 python -m inference.verify results/yeti65 results/repeat
 ```
 
