@@ -1,0 +1,17 @@
+id,label,ndcg10,recall100,pool_recall,source
+pop,DecayPop,0.008456,0.087027,,research/01_baselines/decaypop.ipynb
+i2v,Item2Vec с историей,0.015961,0.114047,,research/01_baselines/item2vec.ipynb
+history,DecayHistory,0.157015,0.279440,,research/02_candidate_generation/repeat_history.ipynb
+fill,История → Item2Vec,0.158854,0.321207,,research/02_candidate_generation/repeat_history.ipynb
+covis,История → CoVis → Item2Vec,0.161388,0.347169,,research/02_candidate_generation/covisitation.ipynb
+ranks,CatBoost по позициям,0.159694,0.348420,0.409297,artifacts/ranking/full/62_ranks-3/result.json
+base,CatBoost · 34 признака,0.166060,0.361361,0.409297,artifacts/ranking/full/66_user-3/result.json
+E,CatBoost E,0.166512,0.363706,0.409297,artifacts/experiments/classifiers/full/E/result.json
+Pair,PairLogit,0.164592,0.363058,0.409297,artifacts/experiments/pairlogit-3-extra/result.json
+eight,Восемь источников,0.164826,0.368096,0.465946,artifacts/experiments/stage12/full/result.json
+scores,Восемь + скор Transformer,0.164847,0.369508,0.465946,artifacts/experiments/stage13_rank/scores/full/result.json
+nine,Девять источников,0.164722,0.367490,0.477665,artifacts/experiments/stage13_rank/nine/full/result.json
+relative,E + относительный интерес,0.165431,0.361920,0.409297,artifacts/experiments/stage14/full/relative/result.json
+ensemble,E + PairLogit,0.168191,0.365302,0.409297,artifacts/experiments/stage17/models.csv
+extra75,MLP + E + PairLogit,0.170738,0.367477,0.409297,artifacts/experiments/stage25/comparison.csv
+yeti65,MLP + E + YetiRank,0.171305,0.366742,0.409297,artifacts/experiments/stage25/comparison.csv

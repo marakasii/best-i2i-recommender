@@ -1,0 +1,13 @@
+{
+  "model_dir": "artifacts/experiments/stage12/full",
+  "sources": [
+    "history",
+    "covis",
+    "i2v",
+    "view54",
+    "message54",
+    "fresh",
+    "trending",
+    "geomix"
+  ]
+}

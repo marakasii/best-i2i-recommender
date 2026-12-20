@@ -1,0 +1,11 @@
+{
+  "model_dir": "artifacts/experiments/classifiers/full/E",
+  "sources": [
+    "history",
+    "covis",
+    "i2v",
+    "view54",
+    "message54"
+  ],
+  "pair_model": "artifacts/experiments/pairlogit-3-extra/model.cbm"
+}

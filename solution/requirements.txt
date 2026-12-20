@@ -1,0 +1,10 @@
+# Проверенное локальное окружение Python 3.14.6 на macOS arm64.
+# Готовые векторы читаются напрямую, без обучения Word2Vec.
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.18.1
+faiss-cpu==1.16.1
+catboost==1.2.10
+matplotlib==3.11.2
+torch==2.15.0

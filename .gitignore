@@ -1,6 +1,25 @@
-public_dataset/
+# Окружение, IDE и кэши
 .venv/
-__pycache__/
-*.partial
-retrained.cbm
+venv/
+.idea/
+.vscode/
 .DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+.env.*
+
+# Локальные данные, учебные материалы и результаты расчётов
+/public_dataset/*.parquet
+/Added context/
+/artifacts/
+/catboost_info/
+*.pt
+*.pth
+*.cbsnapshot
+*.partial
+*.log
+
+# Файлы для сдачи и небольшие таблицы в docs остаются видимы для Git.

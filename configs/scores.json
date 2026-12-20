@@ -1,0 +1,13 @@
+{
+  "model_dir": "artifacts/experiments/stage13_rank/scores/full",
+  "sources": [
+    "history",
+    "covis",
+    "i2v",
+    "view54",
+    "message54",
+    "fresh",
+    "trending",
+    "geomix"
+  ]
+}

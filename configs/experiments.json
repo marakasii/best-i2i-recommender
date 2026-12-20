@@ -1,0 +1,15 @@
+{
+  "train_days": [24, 25, 26],
+  "validation_day": 27,
+  "models": {
+    "E": "configs/E.json",
+    "relative": "configs/relative.json",
+    "all": "configs/behavior.json",
+    "eight": "configs/eight.json",
+    "scores": "configs/scores.json",
+    "nine": "configs/nine.json",
+    "ensemble": "configs/ensemble.json",
+    "extra75": "configs/extra75.json",
+    "yeti65": "configs/yeti65.json"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model_dir": "artifacts/experiments/classifiers/full/E",
+  "sources": [
+    "history",
+    "covis",
+    "i2v",
+    "view54",
+    "message54"
+  ],
+  "pair_model": "artifacts/experiments/stage22/full/yeti/model.cbm",
+  "mlp_dir": "artifacts/colab/final_ranker",
+  "mlp_weight": 0.65,
+  "classifier_share": 0.42857142857142855,
+  "correction_model": "artifacts/experiments/stage27/correction.cbm",
+  "correction_scale": 0.8
+}

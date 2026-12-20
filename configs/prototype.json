@@ -1,0 +1,13 @@
+{
+  "base": "E",
+  "add_groups": ["relative", "windows"],
+  "max_queries_per_day": 100,
+  "params": {
+    "loss_function": "Logloss",
+    "iterations": 12,
+    "depth": 6,
+    "learning_rate": 0.1,
+    "random_seed": 42,
+    "thread_count": 1
+  }
+}
